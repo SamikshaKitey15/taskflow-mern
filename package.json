@@ -1,0 +1,19 @@
+{
+  "name": "taskflow-mern",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TaskFlow - a focused task management dashboard built with the MERN stack.",
+  "scripts": {
+    "dev": "concurrently \"npm run server:dev\" \"npm run client:dev\"",
+    "server:dev": "npm --prefix server run dev",
+    "client:dev": "npm --prefix client run dev",
+    "server": "npm --prefix server start",
+    "client": "npm --prefix client run dev",
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "test": "npm --prefix server test",
+    "build": "npm --prefix client run build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
