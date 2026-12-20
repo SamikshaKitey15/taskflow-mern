@@ -58,6 +58,23 @@ describe("Task API", () => {
     expect(response.body.data[0].title).toBe("Build dashboard");
   });
 
+  test("updates and deletes a task", async () => {
+    const created = await request(app).post("/api/tasks").send({ title: "Ship MVP" });
+    const id = created.body.data._id;
+
+    const updated = await request(app).patch(`/api/tasks/${id}`).send({
+      status: "Completed",
+      priority: "High"
+    });
+    expect(updated.status).toBe(200);
+    expect(updated.body.data.status).toBe("Completed");
+    expect(updated.body.data.priority).toBe("High");
+
+    const deleted = await request(app).delete(`/api/tasks/${id}`);
+    expect(deleted.status).toBe(200);
+    expect(deleted.body.data._id).toBe(id);
+  });
+
   test("returns 404 when updating a missing task", async () => {
     const id = new mongoose.Types.ObjectId().toString();
     const response = await request(app).patch(`/api/tasks/${id}`).send({ status: "Completed" });
