@@ -63,7 +63,7 @@ The client keeps API calls in `client/src/services/taskApi.js`. The server separ
 ## Installation
 
 ```bash
-git clone <your-public-repository-url>
+git clone https://github.com/SamikshaKitey15/taskflow-mern.git
 cd Frigga
 npm run install:all
 ```
