@@ -119,6 +119,10 @@ npm run build
 7. Delete the task.
 8. Confirm invalid input and missing records produce clear errors.
 
+## Short demonstration
+
+Run `npm run dev`, open `http://localhost:5173`, and demonstrate the following sequence: create a task, edit its title or description, change its status, search and filter the task list, submit a short title to see validation feedback, then delete the task. Refresh the page after creation to show that the task is loaded from MongoDB rather than browser-only state.
+
 ## Code0 development experience
 
 Code0 was used as an engineering assistant inside VS Code for repository understanding, API and validation review, accessibility improvements, regression-test planning, and final maintainability review. The actual activities, independent verification, and outcomes are documented in [`docs/CODE0_USAGE.md`](docs/CODE0_USAGE.md).
