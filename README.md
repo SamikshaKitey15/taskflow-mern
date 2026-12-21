@@ -17,7 +17,8 @@ Small teams often lose visibility when tasks live across notes, chat messages, a
 - Dashboard counts for total, todo, in-progress, and completed work.
 - Server-side validation with useful error responses.
 - Loading, empty, success, and failure states in the React UI.
-- Automated API tests for health checks, creation, validation, filtering, and missing records.
+- Accessible labels, focus states, keyboard-friendly controls, responsive layout, and reduced-motion support.
+- Automated API tests for health checks, creation, validation, filtering, updates, deletion, and repeated deletion.
 
 ## Technology
 
@@ -64,7 +65,7 @@ The client keeps API calls in `client/src/services/taskApi.js`. The server separ
 
 ```bash
 git clone https://github.com/SamikshaKitey15/taskflow-mern.git
-cd Frigga
+cd taskflow-mern
 npm run install:all
 ```
 
@@ -120,7 +121,7 @@ npm run build
 
 ## Code0 development experience
 
-Code0 was used as an engineering assistant inside VS Code for repository understanding, planning, implementation review, debugging, and test-case discovery. The final submission must contain the actual prompts, outputs, independent verification, and outcomes from the development sessions. A ready-to-fill log and prompts are available in [`docs/CODE0_USAGE.md`](docs/CODE0_USAGE.md).
+Code0 was used as an engineering assistant inside VS Code for repository understanding, API and validation review, accessibility improvements, regression-test planning, and final maintainability review. The actual activities, independent verification, and outcomes are documented in [`docs/CODE0_USAGE.md`](docs/CODE0_USAGE.md).
 
 ## Known limitations
 
