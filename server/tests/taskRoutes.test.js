@@ -75,6 +75,19 @@ describe("Task API", () => {
     expect(deleted.body.data._id).toBe(id);
   });
 
+  test("returns 404 when deleting a task that was already deleted", async () => {
+    const created = await request(app).post("/api/tasks").send({ title: "Remove stale task" });
+    const id = created.body.data._id;
+
+    const deleted = await request(app).delete(`/api/tasks/${id}`);
+    expect(deleted.status).toBe(200);
+    expect(deleted.body.data._id).toBe(id);
+
+    const repeatedDelete = await request(app).delete(`/api/tasks/${id}`);
+    expect(repeatedDelete.status).toBe(404);
+    expect(repeatedDelete.body.message).toBe("Task not found");
+  });
+
   test("returns 404 when updating a missing task", async () => {
     const id = new mongoose.Types.ObjectId().toString();
     const response = await request(app).patch(`/api/tasks/${id}`).send({ status: "Completed" });
